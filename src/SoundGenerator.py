@@ -16,7 +16,7 @@ class SoundGenerator:
 
     def generate_wav(self, morse_code: str, output_path: str):
         morse_code = morse_code.strip()
-        chunks: list[np.ndarray] = []
+        chunks: list[np.ndarray] = [self._generate_wakeup_buffer(0.85)]
 
         if not morse_code:
             raise ValueError("Morse code input cannot be empty.")
@@ -38,6 +38,9 @@ class SoundGenerator:
     def _generate_silence(self, duration:float) -> np.ndarray:
         return  np.zeros(int(self._sample_rate * duration))
 
+
+    def _generate_wakeup_buffer(self, duration:float) -> np.ndarray:
+        return 0.002 * self._generate_sound(duration)
 
     def _dot(self) -> np.ndarray:
         return np.concatenate([
