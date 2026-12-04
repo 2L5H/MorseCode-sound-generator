@@ -1,6 +1,8 @@
 import pytest
 from scipy.io import wavfile
-from SoundGenerator import SoundGenerator
+
+from sound_generator import SoundGenerator
+
 
 def test_creates_valid_audio_file(tmp_path):
     generator = SoundGenerator()

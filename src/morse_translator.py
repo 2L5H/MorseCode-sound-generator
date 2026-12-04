@@ -28,7 +28,6 @@ class MorseTranslator:
             "x": "-..-",
             "y": "-.--",
             "z": "--..",
-
             # Numbers
             "0": "-----",
             "1": ".----",
@@ -40,7 +39,6 @@ class MorseTranslator:
             "7": "--...",
             "8": "---..",
             "9": "----.",
-
             # Punctuation
             ".": ".-.-.-",
             ",": "--..--",
@@ -59,11 +57,10 @@ class MorseTranslator:
             "_": "..--.-",
             '"': ".-..-.",
             "$": "...-..-",
-            "@": ".--.-."
+            "@": ".--.-.",
         }
 
-        
-    def translate(self, text:str) -> str:
+    def translate(self, text: str) -> str:
         words = text.lower().split()
         translated_words = []
         for word in words:

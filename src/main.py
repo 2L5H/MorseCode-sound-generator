@@ -1,6 +1,8 @@
 import winsound
-from MorseTranslator import MorseTranslator
-from SoundGenerator import SoundGenerator
+
+from morse_translator import MorseTranslator
+from sound_generator import SoundGenerator
+
 
 def main():
     translator = MorseTranslator()
@@ -16,6 +18,7 @@ def main():
     print("Playing audio...")
     winsound.PlaySound(output_path, winsound.SND_FILENAME)
     print("Done")
+
 
 if __name__ == "__main__":
     main()
